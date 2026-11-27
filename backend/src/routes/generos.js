@@ -1,0 +1,5 @@
+const router=require('express').Router();const db=require('../db');const {tipo}=require('../middlewares/auth');
+router.get('/',async(req,res,next)=>{try{res.json({generos:(await db.query('SELECT id,nome,descricao,ativo FROM genero WHERE ativo=TRUE ORDER BY nome')).rows})}catch(e){next(e)}});
+router.post('/',tipo('administrador'),async(req,res,next)=>{try{const {nome,descricao}=req.body||{};if(!nome)return res.status(400).json({msg:'Nome obrigatório.'});const r=await db.query('INSERT INTO genero(nome,descricao) VALUES($1,$2) RETURNING *',[nome,descricao||null]);res.status(201).json({genero:r.rows[0]})}catch(e){if(e.code==='23505')return res.status(409).json({msg:'Gênero já existe.'});next(e)}});
+router.patch('/:id',tipo('administrador'),async(req,res,next)=>{try{const {nome,descricao,ativo}=req.body||{};const r=await db.query('UPDATE genero SET nome=COALESCE($1,nome),descricao=COALESCE($2,descricao),ativo=COALESCE($3,ativo) WHERE id=$4 RETURNING *',[nome||null,descricao??null,ativo??null,req.params.id]);if(!r.rowCount)return res.status(404).json({msg:'Gênero não encontrado.'});res.json({genero:r.rows[0]})}catch(e){next(e)}});
+module.exports=router;

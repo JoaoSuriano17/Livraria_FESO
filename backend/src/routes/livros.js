@@ -1,35 +1,8 @@
-const express = require("express");
-const router = express.Router();
-const db = require("../db");
-/*
-CREATE TABLE IF NOT EXISTS livro (
-    id SERIAL PRIMARY KEY,
-
-    idSolicitacao INT NOT NULL UNIQUE,
-    idAutor INT NOT NULL,
-    idEditora INT NOT NULL,
-
-    titulo VARCHAR(40) NOT NULL,
-    classificacao VARCHAR(3),
-    volume INTEGER NOT NULL DEFAULT 1,
-    data_publicacao INTEGER NOT NULL,
-    qtde_paginas INTEGER NOT NULL,
-    estoque INTEGER NOT NULL DEFAULT 0,
-    preco NUMERIC(10,2) NOT NULL,
-    sinopse VARCHAR(255),
-    tamanho VARCHAR(5),
-
-    ativo BOOLEAN NOT NULL DEFAULT TRUE,
-
-    CONSTRAINT livro_solicitacao_fk FOREIGN KEY (idSolicitacao) REFERENCES solicitacao_livro(id),
-    
-    CONSTRAINT livro_autor_fk FOREIGN KEY (idAutor) REFERENCES autor(id),
-    CONSTRAINT livro_editora_fk FOREIGN KEY (idEditora) REFERENCES editora(id),
-    CONSTRAINT livro_volume_ck CHECK (volume > 0),
-    CONSTRAINT livro_paginas_ck CHECK (qtde_paginas > 0),
-    CONSTRAINT livro_estoque_ck CHECK (estoque >= 0),
-    CONSTRAINT livro_preco_ck CHECK (preco >= 0)
-);
-*/
-
-module.exports = router;
+const router=require('express').Router();const db=require('../db');const {tipo}=require('../middlewares/auth');
+const base=`SELECT l.*,e.nome AS editora_nome,u.nome AS autor_nome,COALESCE(AVG(av.nota),0)::numeric(3,2) AS media_avaliacao,COUNT(DISTINCT av.id)::int AS total_avaliacoes, COALESCE(array_agg(DISTINCT g.nome) FILTER(WHERE g.nome IS NOT NULL),'{}') AS generos FROM livro l JOIN editora e ON e.id=l.idEditora JOIN autor a ON a.id=l.idAutor JOIN usuario u ON u.id=a.idUsuario LEFT JOIN avaliacao av ON av.idLivro=l.id LEFT JOIN livro_genero lg ON lg.idLivro=l.id LEFT JOIN genero g ON g.id=lg.idGenero`;
+router.get('/',async(req,res,next)=>{try{const {busca,genero,editora,autor,ordenar='recentes',pagina=1,limite=12}=req.query;let where=['l.ativo=TRUE'];let vals=[];if(busca){vals.push(`%${busca}%`);where.push(`(l.titulo ILIKE $${vals.length} OR l.sinopse ILIKE $${vals.length} OR u.nome ILIKE $${vals.length})`)}if(genero){vals.push(genero);where.push(`g.nome=$${vals.length}`)}if(editora){vals.push(editora);where.push(`e.id=$${vals.length}`)}if(autor){vals.push(autor);where.push(`a.id=$${vals.length}`)}let sort={recentes:'l.criado_em DESC',titulo:'l.titulo ASC',preco_asc:'l.preco ASC',preco_desc:'l.preco DESC',avaliacao:'media_avaliacao DESC'}[ordenar]||'l.criado_em DESC';let lim=Math.min(50,Math.max(1,Number(limite)||12)),off=(Math.max(1,Number(pagina)||1)-1)*lim;vals.push(lim,off);let sql=`${base} WHERE ${where.join(' AND ')} GROUP BY l.id,e.nome,u.nome ORDER BY ${sort} LIMIT $${vals.length-1} OFFSET $${vals.length}`;let r=await db.query(sql,vals);res.json({livros:r.rows,pagina:Number(pagina),limite:lim})}catch(e){next(e)}});
+router.get('/:id',async(req,res,next)=>{try{const r=await db.query(`${base} WHERE l.id=$1 AND l.ativo=TRUE GROUP BY l.id,e.nome,u.nome`,[req.params.id]);if(!r.rowCount)return res.json({livro:r.rows[0]});res.status(404).json({msg:'Livro não encontrado.'})}catch(e){next(e)}});
+router.post('/',tipo('administrador'),async(req,res,next)=>{try{const {idSolicitacao,idAutor,idEditora,titulo,classificacao,volume=1,data_publicacao,qtde_paginas,estoque=0,preco,sinopse,tamanho,capa,generos=[]}=req.body||{};if(!idAutor||!idEditora||!titulo||!data_publicacao||!qtde_paginas||preco==null)return res.status(400).json({msg:'Campos obrigatórios ausentes.'});const r=await db.transaction(async c=>{if(idSolicitacao){const solicit=await c.query("SELECT id,idAutor,idEditora,status FROM solicitacao_livro WHERE id=$1 FOR UPDATE",[idSolicitacao]);if(!solicit.rowCount||solicit.rows[0].status!=='APROVADA')throw Object.assign(new Error('Só é possível cadastrar livro a partir de solicitação aprovada.'),{status:400});if(Number(solicit.rows[0].idAutor)!==Number(idAutor)||Number(solicit.rows[0].idEditora)!==Number(idEditora))throw Object.assign(new Error('Autor/editora não correspondem à solicitação selecionada.'),{status:400});}const b=await c.query(`INSERT INTO livro(idSolicitacao,idAutor,idEditora,titulo,classificacao,volume,data_publicacao,qtde_paginas,estoque,preco,sinopse,tamanho,capa) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13) RETURNING *`,[idSolicitacao||null,idAutor,idEditora,titulo,classificacao,volume,data_publicacao,qtde_paginas,estoque,preco,sinopse,tamanho,capa||null]);for(const g of generos)await c.query('INSERT INTO livro_genero(idLivro,idGenero) VALUES($1,$2)',[b.rows[0].id,g]);if(idSolicitacao)await c.query("UPDATE solicitacao_livro SET status='APROVADA',atualizado_em=NOW() WHERE id=$1",[idSolicitacao]);return b});res.status(201).json({msg:'Livro cadastrado.',livro:r.rows[0]})}catch(e){next(e)}});
+router.patch('/:id',tipo('administrador','editora'),async(req,res,next)=>{try{const p=req.body||{};const fields=['titulo','classificacao','volume','data_publicacao','qtde_paginas','estoque','preco','sinopse','tamanho','capa','ativo'];const updates=fields.filter(k=>p[k]!==undefined);if(req.session.principal.tipo==='editora'){const owned=await db.query('SELECT id FROM livro WHERE id=$1 AND idEditora=$2',[req.params.id,req.session.principal.id]);if(!owned.rowCount)return res.status(404).json({msg:'Livro não encontrado para esta editora.'})}if(!updates.length)return res.status(400).json({msg:'Nenhum campo enviado.'});const vals=updates.map(k=>p[k]);vals.push(req.params.id);const r=await db.query(`UPDATE livro SET ${updates.map((k,i)=>`${k}=$${i+1}`).join(',')} WHERE id=$${vals.length} RETURNING *`,vals);if(!r.rowCount)return res.status(404).json({msg:'Livro não encontrado.'});res.json({livro:r.rows[0]})}catch(e){next(e)}});
+router.delete('/:id',tipo('administrador'),async(req,res,next)=>{try{const r=await db.query('UPDATE livro SET ativo=FALSE WHERE id=$1 RETURNING id',[req.params.id]);if(!r.rowCount)return res.status(404).json({msg:'Livro não encontrado.'});res.json({msg:'Livro desativado.'})}catch(e){next(e)}});
+module.exports=router;

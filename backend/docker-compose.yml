@@ -19,7 +19,8 @@ services:
     image: postgres:18-alpine
     volumes:
       - db_data:/var/lib/postgresql
-      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+      - ./init.sql:/docker-entrypoint-initdb.d/01-init.sql
+      - ./seed.sql:/docker-entrypoint-initdb.d/02-seed.sql
     environment:
       - POSTGRES_USER=usuario
       - POSTGRES_PASSWORD=senha

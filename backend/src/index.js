@@ -1,20 +1,21 @@
-const express = require("express");
-const cors = require("cors");
-const path = require("path");
-const app = express();
-
-app.use(express.json());
-app.use(cors());
-
-app.use("/usuarios", require("./routes/usuarios"));
-app.use("/autores", require("./routes/autores"));
-app.use("/editoras", require("./routes/editora"));
-
-
-app.get("/", (req, res) => {
-  res.sendFile(path.join(__dirname, "static", "index.html"));
-});
-
-app.listen(3000, () => {
-  console.log(`Servidor executando em http://localhost:3000`);
-});
+const express=require('express');const cors=require('cors');const path=require('path');const session=require('express-session');
+const app=express();
+app.disable('x-powered-by');app.use(cors({origin:true,credentials:true}));app.use(express.json({limit:'1mb'}));app.use(express.urlencoded({extended:true}));
+// Para apresentação/local: sessões em memória. Não usar MemoryStore em produção/escala horizontal.
+app.use(session({name:'livraria.sid',secret:process.env.SESSION_SECRET||'troque-esta-chave-local-antes-de-publicar',resave:false,saveUninitialized:false,cookie:{httpOnly:true,sameSite:'lax',secure:process.env.NODE_ENV==='production',maxAge:1000*60*60*8}}));
+app.get('/',(req,res)=>res.sendFile(path.join(__dirname,'static','index.html')));
+app.get('/health',(req,res)=>res.json({status:'ok'}));
+app.use('/auth',require('./routes/auth'));
+app.use('/usuarios',require('./routes/usuarios'));
+app.use('/autores',require('./routes/autores'));
+app.use('/editoras',require('./routes/editoras'));
+app.use('/livros',require('./routes/livros'));
+app.use('/generos',require('./routes/generos'));
+app.use('/solicitacoes',require('./routes/solicitacoes'));
+app.use('/avaliacoes',require('./routes/avaliacoes'));
+app.use('/',require('./routes/interacoes'));
+app.use('/admin',require('./routes/admin'));
+app.use('/arquivo',require('./routes/arquivo'));
+app.use((req,res)=>res.status(404).json({msg:'Rota não encontrada.',rota:req.originalUrl}));
+app.use((err,req,res,next)=>{console.error(err);res.status(err.status||500).json({msg:err.status?err.message:'Erro interno do servidor.'})});
+const PORT=process.env.PORT||3000;app.listen(PORT,()=>console.log(`Livraria API em http://localhost:${PORT}`));

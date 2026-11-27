@@ -5,7 +5,9 @@
   "main": "src/index.js",
   "scripts": {
     "start": "node src/index.js",
-    "dev": "nodemon --legacy-watch --watch src src/index.js"
+    "dev": "nodemon --legacy-watch --watch src src/index.js",
+    "criar-admin": "node scripts/criar-admin.js",
+    "seed": "psql postgresql://usuario:senha@localhost:5432/bancodados -f seed.sql"
   },
   "repository": {
     "type": "git",
@@ -23,11 +25,11 @@
     "bcrypt": "^6.0.0",
     "cors": "^2.8.6",
     "express": "^5.2.1",
-    "jsonwebtoken": "^9.0.3",
     "multer": "^2.5.0",
     "pg": "^8.23.1",
     "swagger-jsdoc": "^6.2.8",
-    "swagger-ui-express": "^5.0.1"
+    "swagger-ui-express": "^5.0.1",
+    "express-session": "^1.18.2"
   },
   "devDependencies": {
     "nodemon": "^3.1.11"
