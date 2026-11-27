@@ -1,10 +1,8 @@
-import { useLocation, useNavigate } from "react-router";
+import { useNavigate } from "react-router";
 import "./Usuario.css"
-import { useState } from "react";
-import { useEffect } from "react";
+import { useState, useEffect } from "react";
 
 function Usuario(props){
-     const location = useLocation();
      const [senha_atual, setSenha_atual]=useState("")
      const [senha_nova, setSenha_nova]=useState("")
 
@@ -32,16 +30,7 @@ function Usuario(props){
         console.log(r)
 
         if(r==true){
-            navigate("/usuario", {
-                state:{
-                    "id":location.state.id,
-                    "nome":location.state.nome,
-                    "login":location.state.login,
-                    "senha":location.state.senha,
-                    "img":img,
-                    "nacionalidade":location.state.nacionalidade
-                }
-            })
+            navigate("/usuario")
         }
      }
 
@@ -61,52 +50,37 @@ function Usuario(props){
         console.log(r)
 
         if(r==true){
-            navigate("/usuario", {
-                state:{
-                    "id":location.state.id,
-                    "nome":location.state.nome,
-                    "login":location.state.login,
-                    "senha":location.state.senha,
-                    "img":location.state.img,
-                    "nacionalidade":location.state.nacionalidade,
-                    "biografia":biografia,
-                    "data_nascimento":location.state.data_nascimento
-                }
-            })
+            navigate("/usuario")
         }
      }
 
 
-
-
+     const [usuario, setUsuario]=useState(false)
      const [autor, setAutor]=useState(false)
      useEffect(() => {
-        async function verificarAutor() {
-            const r = await props.autor(location.state.id);
-
-            console.log("Autor:", r);
-
-            if (r != false) {
-                setAutor(true);
-            }
+         async function criar(){
+            setUsuario(await props.usuario(localStorage.getItem('id')))
+            setAutor(await props.autor())
         }
 
-        verificarAutor();
-    }, [location.state.id]);
+        criar()
+    }, []);
         
 
     return(
         <>
-            <img src={location.state.img} className="imagemUsuario" />
-            <p>Olá {location.state.nome} {autor && "grande autor"}</p>
-            <p>Biografia: {autor && location.state.biografia}</p>
-            {autor && <><h2>Alterar biografia</h2>
-            <form onSubmit={alterarBiografia}>
-                <input id="senha" type="text" name="senha" placeholder="Senha" value={senha3} onChange={(e) => setSenha3(e.target.value)} required autoComplete="password"/><br></br><br></br>
-                <input id="login" type="text" name="login" value={login} placeholder="Login" onChange={(e) => setLogin(e.target.value)} required autoComplete="login"/><br></br><br></br>
-                <textarea id="biografia" type="text" name="biografia" value={biografia} placeholder="Biografia" onChange={(e) => setBiografia(e.target.value)} required autoComplete="biografia"/><br></br><br></br>
-                <button>Enviar</button>
-            </form></>}
+            <img src={"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSEccpDE59tHHXH7jTm9J6KqozYxI1RpDiiREd00cC7mA&s=10"} className="imagemUsuario" />
+            <p>Olá {usuario.nome} {autor && "grande autor"}</p>
+            {autor ? <>
+                <p>Biografia: {autor && location.state.biografia}</p>
+                <h2>Alterar biografia</h2>
+                <form onSubmit={alterarBiografia}>
+                    <input id="senha" type="text" name="senha" placeholder="Senha" value={senha3} onChange={(e) => setSenha3(e.target.value)} required autoComplete="password"/><br></br><br></br>
+                    <input id="login" type="text" name="login" value={login} placeholder="Login" onChange={(e) => setLogin(e.target.value)} required autoComplete="login"/><br></br><br></br>
+                    <textarea id="biografia" type="text" name="biografia" value={biografia} placeholder="Biografia" onChange={(e) => setBiografia(e.target.value)} required autoComplete="biografia"/><br></br><br></br>
+                    <button>Enviar</button>
+                </form>
+            </> : ""}
 
             <hr></hr>
             <h2>Alterar senha</h2>

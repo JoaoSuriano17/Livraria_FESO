@@ -73,13 +73,7 @@ function Cadastro(props) {
                         </div>
 
                         <div>
-                            <label htmlFor="img" className="block text-sm/6 font-medium text-gray-100" >
-                                Imagem
-                            </label>
-
-                            <div className="mt-2">
-                                <input id="img" type="text" name="img" value={img} onChange={(e) => setImg(e.target.value)} placeholder="URL da imagem" className="block w-full rounded-md bg-white/5 px-3 py-1.5 text-base text-white outline-1 -outline-offset-1 outline-white/10 placeholder:text-gray-500 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-500 sm:text-sm/6"/>
-                            </div>
+                            <label>Imagem de perfil: </label><input type="file" />
                         </div>
 
                         <div>

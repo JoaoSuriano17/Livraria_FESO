@@ -1,4 +1,4 @@
-import { Routes, Route, Link, useNavigate } from "react-router";
+import { Routes, Route, Link, useNavigate } from "react-router-dom";
 import Cadastro from './Cadastro'
 import CadastroAutor from './CadastroAutor'
 import Login from './Login'
@@ -8,9 +8,12 @@ import { User } from "lucide-react";
 import CadastroEditora from "./CadastroEditora";
 import LoginEditora from "./LoginEditora";
 import Editora from "./Editora";
+import ListaLivros from "./listaLivros";
+import Livro from "./Livro";
+import AreaEmPreparacao from "./AreaEmPreparacao";
+import { useState } from "react";
 
 function App() {
-
   let a = <Link to={"/cadastro"}>Crie uma</Link>
   let b = <Link to={"/login"}>Faça login</Link>
   let c = <Link to={"/login"}><User /></Link>
@@ -21,6 +24,30 @@ function App() {
   let h = <Link to={"/cadastroEditora"}>Crie uma</Link>
 
   const navigate = useNavigate();
+
+  const [login, setLogin] = useState(() => {
+    const valorSalvo = localStorage.getItem('id');
+    return valorSalvo ? JSON.parse(valorSalvo) : '';
+  });
+  const [conta, setConta] = useState({});
+
+  async function PegarUsuario(id){
+    try {
+      const r = await fetch(`http://localhost:3000/usuarios/${id}`)
+      const r2 = await r.json();
+
+      if (!r.ok) {
+        alert("Erro:", r2);
+        return false;
+      }
+
+      return r2
+
+    }catch (error) {
+      console.error("Erro ao conectar com o servidor:", error);
+      return false;
+    }
+  }
 
   async function loginUsuario(login, senha) {
     try {
@@ -45,20 +72,50 @@ function App() {
       console.log("Usuário logado:", r2);
 
       // Guarda o usuário
-      localStorage.setItem("usuario", JSON.stringify(r2));
+      localStorage.setItem("id", r2.id);
 
-      navigate("/usuario", {
-        state: {
-          "id":r2.usuario.id,
-          "nome":r2.usuario.nome,
-          "login":r2.usuario.login,  
-          "senha":r2.usuario.senha,
-          "img":r2.usuario.img, 
-          "nacionalidade":r2.usuario.nacionalidade
-        }
-      });
+      navigate("/usuario");
 
       return true
+
+    } catch (error) {
+      console.error("Erro ao conectar com o servidor:", error);
+      return false;
+    }
+  }
+
+  async function cadastrar(nome, login, senha, img, nacionalidade) {
+    try {
+      const r = await fetch("http://localhost:3000/usuarios", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          nome,
+          login,
+          senha,
+          img,
+          nacionalidade
+        })
+      });
+
+      const data = await r.json();
+
+      if (!r.ok) {
+        console.error("Erro:", data.msg);
+        return false;
+      }
+
+      console.log(data.msg);
+      console.log("Usuário:", data.usuario);
+
+      navigate("/usuario");
+
+      setLogin(data.usuario.id)
+      localStorage.setItem("id", data.usuario.id)
+    
+      return true;
 
     } catch (error) {
       console.error("Erro ao conectar com o servidor:", error);
@@ -138,51 +195,6 @@ function App() {
 
     }catch(error){
       console.log("Erro ao conectar com o servidor: "+error)
-    }
-  }
-
-  async function cadastrar(nome, login, senha, img, nacionalidade) {
-    try {
-      const r = await fetch("http://localhost:3000/usuarios", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          nome,
-          login,
-          senha,
-          img,
-          nacionalidade
-        })
-      });
-
-      const data = await r.json();
-
-      if (!r.ok) {
-        console.error("Erro:", data.msg);
-        return false;
-      }
-
-      console.log(data.msg);
-      console.log("Usuário:", data.usuario);
-
-      navigate("/usuario", {
-        state: {
-          "id":data.usuario.id,
-          "nome":data.usuario.nome,
-          "login":data.usuario.login,  
-          "senha":data.usuario.senha,
-          "img":data.usuario.img, 
-          "nacionalidade":data.usuario.nacionalidade
-        }
-      });
-
-      return true;
-
-    } catch (error) {
-      console.error("Erro ao conectar com o servidor:", error);
-      return false;
     }
   }
 
@@ -275,7 +287,7 @@ function App() {
 
   async function verificarAutor(id){
     try{
-      const r = await fetch(`http://localhost:3000/autores/${id}`)
+      const r = await fetch(`http://localhost:3000/autores/${localStorage.getItem("id")}`)
 
       const r2=await r.json()
 
@@ -393,20 +405,7 @@ function App() {
 
       console.log("Editora logada:", r2);
 
-      // Guarda o usuário
-      localStorage.setItem("editora", JSON.stringify(r2));
-
-      navigate("/editora",{
-        state:{
-          "nome": r2.editora.nome,
-          "cnpj":r2.editora.cnpj,
-          "email":r2.editora.email,
-          "id":r2.editora.id,
-          "site":  r2.editora.site,
-          "telefone": r2.editora.telefone,
-          "sehna":r2.editora.senha
-        }
-      })
+      navigate("/editora")
 
       return true
 
@@ -543,10 +542,34 @@ function App() {
         <Route element={<Cadastro encaminhar={b} cadastrar={cadastrar}></Cadastro>} path="/cadastro"></Route>
         <Route element={<Login encaminhar={a} login={loginUsuario}></Login>} path="/login"></Route>
         <Route element={<CadastroAutor encaminhar={d} cadastrar={cadastrarAutor}></CadastroAutor>} path="/cadastroAutor"></Route>
-        <Route element={<Usuario login={loginUsuario} senha={alterarSenha} img={alterarImg} delete={deletarUsuario} autor={verificarAutor} biografia={alterarBiografia}></Usuario>} path="/usuario"></Route>
+        <Route element={<Usuario senha={alterarSenha} img={alterarImg} delete={deletarUsuario} autor={verificarAutor} biografia={alterarBiografia} usuario={PegarUsuario}></Usuario>} path="/usuario"></Route>
         <Route element={<CadastroEditora encaminhar={g} cadastrar={cadastrarEditora}></CadastroEditora>} path="/cadastroEditora"></Route>
         <Route element={<LoginEditora encaminhar={h} login={loginEditora}></LoginEditora>} path={"/loginEditora"}></Route>
         <Route element={<Editora telefone={alterarTelefone} site={alterarSite} deletar={deletarEditora}></Editora>} path={"/editora"}></Route>
+        <Route element={<ListaLivros />} path="/catalogo"></Route>
+        <Route element={<Livro />} path="/livro/:id"></Route>
+        <Route element={<AreaEmPreparacao titulo="Minha lista de favoritos" descricao="Aqui ficarão os livros que você salvar. A integração depende da rota de favoritos da API." />} path="/favoritos"></Route>
+        <Route element={<AreaEmPreparacao titulo="Meu carrinho" descricao="Confira os livros escolhidos, quantidades e valores antes de finalizar sua compra. A integração depende das rotas de pedidos e itens do pedido." />} path="/carrinho"></Route>
+        <Route element={<AreaEmPreparacao titulo="Hall de resenhas" descricao="Um espaço para consultar avaliações, notas e comentários publicados pelos leitores. A integração depende da rota de avaliações." />} path="/resenhas"></Route>
+        <Route element={<AreaEmPreparacao titulo="Minha estante" descricao="Sua coleção pessoal de livros favoritos, adquiridos e que deseja ler. A integração depende das rotas de livros e favoritos." />} path="/minha-estante"></Route>
+        <Route element={<AreaEmPreparacao titulo="Meus pedidos" descricao="Acompanhe seus pedidos, itens, pagamentos e andamento das compras. A integração depende das rotas de pedidos e pagamentos." />} path="/pedidos"></Route>
+        <Route element={<AreaEmPreparacao titulo="Detalhes do pedido" descricao="Consulte os itens, valores, status e informações de pagamento de um pedido. A integração depende da rota de consulta de pedido por ID." />} path="/pedido/:id"></Route>
+        <Route element={<AreaEmPreparacao titulo="Finalizar compra" descricao="Revise os itens do carrinho, informe os dados necessários e escolha a forma de pagamento. A integração depende das rotas de pedidos e pagamentos." />} path="/checkout"></Route>
+        <Route element={<AreaEmPreparacao titulo="Pagamento" descricao="Esta etapa permitirá selecionar e acompanhar o pagamento de um pedido. A integração depende da rota de pagamentos." />} path="/pagamento/:id"></Route>
+        <Route element={<AreaEmPreparacao titulo="Solicitar publicação de livro" descricao="Autores poderão enviar uma solicitação de publicação para análise de uma editora. A integração depende da rota de solicitações." />} path="/solicitacoes"></Route>
+        <Route element={<AreaEmPreparacao titulo="Área do autor" descricao="Gerencie seu perfil de autor, biografia e solicitações de publicação. Algumas ações já possuem rotas no backend; outras aguardam implementação." />} path="/painel-autor"></Route>
+        <Route element={<AreaEmPreparacao titulo="Área da editora" descricao="Gerencie os dados da editora, acompanhe solicitações e organize seu catálogo. As funcionalidades de catálogo e solicitações aguardam integração." />} path="/painel-editora"></Route>
+        <Route element={<AreaEmPreparacao titulo="Autores" descricao="Conheça os autores cadastrados na Livraria FESO. A listagem pública será conectada quando houver uma rota de consulta apropriada." />} path="/autores"></Route>
+        <Route element={<AreaEmPreparacao titulo="Perfil do autor" descricao="Consulte biografia, publicações e informações do autor selecionado. A integração depende de uma rota pública de consulta por ID." />} path="/autor/:id"></Route>
+        <Route element={<AreaEmPreparacao titulo="Editoras" descricao="Consulte as editoras participantes e conheça seus catálogos. A listagem já poderá aproveitar a rota GET /editoras/ existente." />} path="/editoras"></Route>
+        <Route element={<AreaEmPreparacao titulo="Perfil da editora" descricao="Consulte os dados e o catálogo da editora selecionada. A integração depende da associação entre editora e livros." />} path="/editora/:id"></Route>
+        <Route element={<AreaEmPreparacao titulo="Avaliações do livro" descricao="Consulte as notas e comentários publicados para este livro. A integração depende das rotas de avaliações." />} path="/livro/:id/resenhas"></Route>
+        <Route element={<AreaEmPreparacao titulo="Escrever uma resenha" descricao="Avalie o livro e compartilhe sua opinião com a comunidade. A integração depende da rota de criação de avaliações e da autenticação." />} path="/livro/:id/avaliar"></Route>
+        <Route element={<AreaEmPreparacao titulo="Gêneros literários" descricao="Explore o catálogo por gênero e encontre leituras que combinam com você." />} path="/generos"></Route>
+        <Route element={<AreaEmPreparacao titulo="Sobre a Livraria FESO" descricao="Um espaço dedicado a aproximar leitores, autores e editoras." />} path="/sobre"></Route>
+        <Route element={<AreaEmPreparacao titulo="Contato e ajuda" descricao="Em breve, você encontrará aqui os canais de atendimento e respostas às dúvidas mais comuns." />} path="/contato"></Route>
+        <Route element={<AreaEmPreparacao titulo="Política de privacidade" descricao="Esta página apresentará como os dados da conta serão tratados pela plataforma." />} path="/privacidade"></Route>
+        <Route element={<AreaEmPreparacao titulo="Termos de uso" descricao="Esta página apresentará as condições de utilização da Livraria FESO." />} path="/termos"></Route>
 
         <Route path="*" element={<Home encaminhar={c} encaminhar2={e} encaminhar3={f}></Home>}></Route>
       </Routes>

@@ -192,3 +192,116 @@ main {
 .preview-resenha {
   justify-content: center;
 }
+/* Estrutura da página inicial e páginas internas da Livraria FESO */
+.pagina-livraria { min-height: 100vh; overflow: hidden; background: #090914; color: #f8f7ff; }
+.cabecalho-livraria { position: relative; isolation: isolate; background: radial-gradient(ellipse at 75% 40%, rgba(99,102,241,.18), transparent 38%), #0b0b19; }
+.navbar-livraria { max-width: 1320px; min-height: 82px; margin: auto; padding: 18px 32px; display: flex; align-items: center; justify-content: space-between; gap: 28px; border-bottom: 1px solid rgba(255,255,255,.08); }
+.marca-livraria { display: inline-flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-size: 19px; font-weight: 500; white-space: nowrap; }
+.marca-livraria strong { color: #a5a6ff; }
+.marca-icone { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px; color: #c4c5ff; background: rgba(99,102,241,.18); }
+.links-navbar { display: flex; align-items: center; gap: 30px; }
+.links-navbar a, .acoes-navbar > a { color: #c6c5d5; text-decoration: none; transition: color .2s; }
+.links-navbar a:hover, .acoes-navbar > a:hover { color: #fff; }
+.acoes-navbar { display: flex; align-items: center; gap: 18px; }
+.acoes-navbar > a { display: flex; }
+.busca-navbar { display: flex; align-items: center; height: 40px; padding: 0 8px 0 14px; border: 1px solid rgba(255,255,255,.12); border-radius: 30px; background: rgba(255,255,255,.05); }
+.busca-navbar input { width: 150px; outline: none; border: 0; color: white; background: transparent; font: inherit; font-size: 12px; }
+.busca-navbar button { display: grid; place-items: center; border: 0; color: #b9baff; background: transparent; cursor: pointer; }
+.botao-menu { display: none; border: 0; color: white; background: transparent; }
+.hero-livraria { max-width: 1240px; min-height: 540px; margin: auto; padding: 95px 35px 105px; display: flex; align-items: center; justify-content: space-between; gap: 45px; }
+.hero-conteudo { max-width: 650px; }
+.selo-hero, .sobretitulo { display: inline-flex; align-items: center; gap: 8px; color: #aaaaff; font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; }
+.selo-hero { padding: 9px 14px; border: 1px solid rgba(165,166,255,.25); border-radius: 30px; background: rgba(99,102,241,.09); letter-spacing: .5px; text-transform: none; }
+.hero-livraria h1 { margin: 24px 0 18px; font-size: clamp(48px, 6vw, 76px); line-height: 1.06; letter-spacing: -3px; font-weight: 750; }
+.hero-livraria h1 span { color: #a5a6ff; }
+.hero-livraria p { max-width: 570px; color: #aaa9bc; font-size: 16px; line-height: 1.8; }
+.botoes-hero { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+.botao-principal, .botao-secundario { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 13px 19px; border-radius: 9px; text-decoration: none; font-size: 14px; font-weight: 700; transition: transform .2s, background .2s; }
+.botao-principal { color: white; background: #6366f1; }
+.botao-principal:hover { background: #7779ff; transform: translateY(-2px); }
+.botao-secundario { border: 1px solid rgba(255,255,255,.17); color: #e6e5f0; }
+.botao-secundario:hover { background: rgba(255,255,255,.07); }
+.hero-ilustracao { position: relative; width: 390px; height: 350px; flex: 0 0 390px; display: grid; place-items: center; }
+.orbita { position: absolute; border: 1px solid rgba(165,166,255,.2); border-radius: 50%; transform: rotate(-25deg); }
+.orbita-1 { width: 320px; height: 220px; }
+.orbita-2 { width: 390px; height: 285px; transform: rotate(35deg); }
+.livro-hero { width: 190px; height: 220px; display: grid; place-items: center; color: #dadaff; border: 1px solid rgba(255,255,255,.2); border-radius: 20px 32px 32px 20px; background: linear-gradient(140deg, rgba(99,102,241,.55), rgba(48,43,102,.8)); box-shadow: 25px 25px 70px rgba(0,0,0,.4), inset 8px 0 rgba(255,255,255,.08); transform: rotate(-9deg); }
+.brilho { position: absolute; color: #b9baff; font-size: 32px; }.brilho-1 { top: 34px; right: 52px; }.brilho-2 { bottom: 38px; left: 34px; }
+.conteudo-home { max-width: 1240px; margin: auto; padding: 80px 32px; }
+.secao-intro { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 30px; }
+.secao-intro h2, .faixa-catalogo h2 { margin: 10px 0; font-size: 32px; letter-spacing: -.8px; }
+.secao-intro p, .faixa-catalogo p { margin: 0; color: #a5a4b7; }
+.link-ver-todos { display: inline-flex; align-items: center; gap: 8px; color: #aaaaff; text-decoration: none; font-size: 13px; font-weight: 700; white-space: nowrap; }
+.grade-generos { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; }
+.card-genero { min-height: 190px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; border: 1px solid rgba(255,255,255,.1); border-radius: 15px; color: white; text-decoration: none; transition: transform .2s, border-color .2s; }
+.card-genero:hover { transform: translateY(-5px); border-color: rgba(165,166,255,.65); }
+.card-genero > span { color: rgba(255,255,255,.5); font-size: 12px; }.card-genero > svg { align-self: end; color: #d1d1ff; }
+.card-genero h3 { margin: 0 0 7px; font-size: 19px; }.card-genero p { margin: 0; color: rgba(255,255,255,.68); font-size: 12px; }
+.genero-fantasia { background: linear-gradient(145deg, #292653, #17172b); }.genero-romance { background: linear-gradient(145deg, #512b4b, #21182d); }.genero-misterio { background: linear-gradient(145deg, #25404c, #171b2d); }.genero-nao-ficcao { background: linear-gradient(145deg, #3c345b, #1c1b31); }
+.faixa-catalogo { margin-top: 75px; padding: 34px; display: flex; align-items: center; gap: 25px; border: 1px solid rgba(165,166,255,.18); border-radius: 18px; background: linear-gradient(110deg, rgba(99,102,241,.15), rgba(99,102,241,.035)); }
+.faixa-icone { width: 66px; height: 66px; flex: 0 0 66px; display: grid; place-items: center; color: #c4c5ff; border-radius: 16px; background: rgba(99,102,241,.2); }
+.faixa-catalogo > div:nth-child(2) { flex: 1; }.faixa-catalogo h2 { font-size: 24px; }.faixa-catalogo p { font-size: 13px; line-height: 1.6; }
+.beneficios-home { display: grid; grid-template-columns: repeat(3,1fr); gap: 35px; padding: 70px 10px 15px; }
+.beneficios-home > div { text-align: center; }.beneficios-home svg { color: #a5a6ff; }.beneficios-home h3 { margin: 13px 0 7px; font-size: 16px; }.beneficios-home p { margin: 0; color: #9998ad; font-size: 13px; line-height: 1.6; }
+.rodape-livraria { min-height: 100px; padding: 25px max(32px, calc((100% - 1176px)/2)); display: flex; align-items: center; justify-content: space-between; gap: 20px; border-top: 1px solid rgba(255,255,255,.08); color: #858499; font-size: 11px; }.rodape-livraria p { margin: 0; }
+.pagina-interna-livraria { min-height: 100vh; background: #090914; color: #f8f7ff; }.topo-interno-livraria { min-height: 80px; padding: 15px max(30px, calc((100% - 1180px)/2)); display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,.08); }.voltar-home { display: inline-flex; align-items: center; gap: 8px; color: #b9b8cb; text-decoration: none; font-size: 13px; }
+.conteudo-interno-livraria { max-width: 1120px; min-height: calc(100vh - 80px); margin: auto; padding: 75px 30px; }.conteudo-interno-livraria h1 { margin: 12px 0; font-size: clamp(36px,5vw,54px); }.descricao-interna { color: #a5a4b7; }
+.busca-catalogo { max-width: 720px; height: 58px; margin: 35px 0; padding: 7px 8px 7px 17px; display: flex; align-items: center; gap: 12px; border: 1px solid rgba(255,255,255,.14); border-radius: 12px; background: rgba(255,255,255,.045); color: #aaaaff; }.busca-catalogo input { flex: 1; min-width: 0; border: 0; outline: 0; color: white; background: transparent; font: inherit; font-size: 13px; }.busca-catalogo button { height: 42px; padding: 0 17px; border: 0; border-radius: 8px; color: white; background: #6366f1; font-weight: 700; cursor: pointer; }
+.aviso-catalogo { max-width: 850px; margin-top: 40px; padding: 28px; display: flex; align-items: flex-start; gap: 18px; border: 1px solid rgba(165,166,255,.2); border-radius: 15px; background: rgba(99,102,241,.07); }.aviso-icone { width: 48px; height: 48px; flex: 0 0 48px; display: grid; place-items: center; color: #b9baff; border-radius: 12px; background: rgba(99,102,241,.17); }.aviso-catalogo h2 { margin: 2px 0 10px; font-size: 19px; }.aviso-catalogo p { margin: 0; color: #aaa9bc; font-size: 13px; line-height: 1.8; }.aviso-catalogo .aviso-detalhe { margin-top: 10px; color: #c7c6d5; }.filtro-ativo { color: #aaa9bc; font-size: 13px; }.filtro-ativo button { margin-left: 10px; border: 0; color: #aaaaff; background: transparent; cursor: pointer; }
+@media (max-width: 900px) { .links-navbar { gap: 15px; }.acoes-navbar { gap: 12px; }.busca-navbar input { width: 110px; }.hero-ilustracao { width: 300px; flex-basis: 300px; transform: scale(.85); }.grade-generos { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 680px) { .navbar-livraria { padding: 14px 18px; }.links-navbar { display: none; position: absolute; z-index: 5; top: 75px; left: 15px; right: 15px; padding: 20px; flex-direction: column; align-items: flex-start; border: 1px solid rgba(255,255,255,.12); border-radius: 12px; background: #17172a; }.links-navbar.aberto { display: flex; }.acoes-navbar { gap: 12px; }.busca-navbar { width: 40px; padding: 0; justify-content: center; border: 0; background: transparent; }.busca-navbar input { display: none; }.busca-navbar button { color: white; }.acoes-navbar > a:nth-of-type(1), .acoes-navbar > a:nth-of-type(2) { display: none; }.botao-menu { display: flex; }.hero-livraria { min-height: auto; padding: 75px 24px 80px; }.hero-ilustracao { display: none; }.hero-livraria h1 { letter-spacing: -2px; }.hero-livraria p { font-size: 14px; }.conteudo-home { padding: 55px 20px; }.secao-intro { align-items: flex-start; flex-direction: column; }.secao-intro h2 { font-size: 26px; }.grade-generos { gap: 10px; }.card-genero { min-height: 165px; padding: 15px; }.card-genero h3 { font-size: 16px; }.faixa-catalogo { align-items: flex-start; flex-direction: column; padding: 25px; }.faixa-catalogo h2 { font-size: 21px; }.beneficios-home { grid-template-columns: 1fr; gap: 30px; }.rodape-livraria { align-items: flex-start; flex-direction: column; padding: 25px 20px; }.topo-interno-livraria { padding: 15px 18px; }.conteudo-interno-livraria { padding: 55px 20px; }.busca-catalogo { height: auto; flex-wrap: wrap; padding: 12px; }.busca-catalogo input { min-height: 35px; }.busca-catalogo button { width: 100%; }.aviso-catalogo { padding: 20px; flex-direction: column; } }
+
+/* Vitrine da página inicial - preserva a estrutura de seções da versão original */
+.hero-indicadores { display:flex; flex-wrap:wrap; gap:22px; margin-top:28px; color:#aaa9bc; font-size:12px; }
+.hero-indicadores span { display:flex; align-items:center; gap:8px; }
+.hero-indicadores svg { color:#aaaaff; }
+.livro-hero-fundo { position:absolute; transform:translate(54px,18px) rotate(12deg); opacity:.48; background:linear-gradient(145deg,#8b5cf6,#302b66); }
+.etiqueta-hero { position:absolute; bottom:12px; right:-2px; display:flex; align-items:center; gap:8px; padding:11px 14px; border:1px solid rgba(255,255,255,.13); border-radius:30px; color:#e4e3ff; background:rgba(17,17,35,.88); box-shadow:0 12px 35px rgba(0,0,0,.25); font-size:11px; }
+.secoes-vitrine { display:flex; flex-direction:column; gap:68px; margin-top:78px; }
+.vitrine-livros { min-width:0; }
+.cabecalho-vitrine { display:flex; justify-content:space-between; align-items:end; gap:20px; margin-bottom:22px; }
+.cabecalho-vitrine h2 { margin:8px 0 5px; font-size:30px; letter-spacing:-.8px; }
+.cabecalho-vitrine p { margin:0; color:#a5a4b7; font-size:13px; }
+.vitrine-placeholder { min-height:220px; display:grid; grid-template-columns:150px minmax(0,1fr) 150px; align-items:center; gap:28px; padding:28px 34px; overflow:hidden; border:1px solid rgba(255,255,255,.09); border-radius:17px; background:linear-gradient(110deg,rgba(255,255,255,.045),rgba(99,102,241,.055)); }
+.capa-placeholder { position:relative; width:124px; height:166px; display:flex; flex-direction:column; justify-content:space-between; align-items:center; padding:20px 10px 12px; border:1px solid rgba(255,255,255,.2); border-radius:4px 10px 10px 4px; color:#f1edff; box-shadow:12px 13px 25px rgba(0,0,0,.35),inset 5px 0 rgba(255,255,255,.12); transform:rotate(-4deg); }
+.capa-placeholder:before { content:""; position:absolute; top:0; bottom:0; left:8px; width:1px; background:rgba(255,255,255,.22); }
+.capa-placeholder span { font-size:8px; letter-spacing:1.5px; text-align:center; }
+.capa-placeholder i { font-size:10px; font-style:normal; font-weight:800; letter-spacing:3px; }
+.capa-popular { background:linear-gradient(145deg,#51418a,#17162f); }.capa-fantasia { background:linear-gradient(145deg,#27615d,#142d3a); }.capa-romance { background:linear-gradient(145deg,#9a526f,#44253f); }.capa-misterio { background:linear-gradient(145deg,#4b586f,#171e31); }
+.texto-placeholder { max-width:570px; }
+.status-vitrine { color:#aaaaff; font-size:9px; font-weight:800; letter-spacing:1.6px; }
+.texto-placeholder h3 { margin:9px 0; font-size:20px; }
+.texto-placeholder p { max-width:560px; margin:0; color:#a5a4b7; font-size:12px; line-height:1.8; }
+.texto-placeholder a { display:inline-flex; align-items:center; gap:4px; margin-top:14px; color:#b9baff; text-decoration:none; font-size:12px; font-weight:700; }
+.texto-placeholder a:hover { color:#fff; }
+.placeholder-detalhe { display:flex; flex-direction:column; align-items:center; gap:10px; color:#8584a4; text-align:center; font-size:11px; line-height:1.6; }
+.placeholder-detalhe svg { color:#aaaaff; }
+.secao-resenhas-home { position:relative; display:flex; justify-content:space-between; align-items:center; gap:40px; max-width:1240px; margin:20px auto 80px; padding:55px 65px; overflow:hidden; border:1px solid rgba(165,166,255,.17); border-radius:20px; background:radial-gradient(ellipse at 90% 40%,rgba(99,102,241,.2),transparent 45%),linear-gradient(120deg,#17172b,#11111f); }
+.resenhas-conteudo { max-width:690px; position:relative; z-index:1; }
+.resenhas-conteudo > .sobretitulo { display:flex; }
+.resenhas-conteudo h2 { margin:17px 0 12px; font-size:clamp(27px,3.5vw,38px); line-height:1.2; }
+.resenhas-conteudo > p { max-width:600px; color:#aaa9bc; font-size:14px; line-height:1.8; }
+.resenha-em-preparacao { display:flex; align-items:flex-start; gap:15px; margin:26px 0; padding:19px; border:1px solid rgba(165,166,255,.18); border-radius:12px; background:rgba(255,255,255,.035); }
+.resenha-em-preparacao > svg { flex:0 0 auto; color:#aaaaff; }
+.resenha-em-preparacao div { display:flex; flex-direction:column; gap:6px; }
+.resenha-em-preparacao strong { color:#ecebff; font-size:13px; }
+.resenha-em-preparacao span { color:#a5a4b7; font-size:11px; line-height:1.7; }
+.resenhas-decoracao { width:230px; height:190px; flex:0 0 230px; display:grid; place-items:center; color:rgba(180,180,255,.22); border:1px solid rgba(165,166,255,.14); border-radius:45% 55% 50% 40%; transform:rotate(8deg); }
+.resenha-estrelas { position:absolute; display:flex; gap:5px; color:#aaaaff; transform:translateY(-50px) rotate(-8deg); }
+.resenha-estrelas svg { width:17px; fill:currentColor; }
+.rodape-livraria { display:block; padding:0 max(32px,calc((100% - 1176px)/2)); border-top:1px solid rgba(255,255,255,.08); }
+.newsletter-livraria { margin:0 auto 52px; padding:32px 36px; display:flex; align-items:center; justify-content:space-between; gap:25px; border:1px solid rgba(165,166,255,.17); border-radius:16px; background:linear-gradient(105deg,rgba(99,102,241,.15),rgba(99,102,241,.035)); }
+.newsletter-livraria h2 { margin:8px 0 5px; font-size:21px; }.newsletter-livraria p { margin:0; color:#a5a4b7; font-size:12px; line-height:1.7; }
+.newsletter-status { padding:10px 14px; border:1px solid rgba(165,166,255,.2); border-radius:30px; color:#b9baff; white-space:nowrap; font-size:11px; font-weight:700; }
+.rodape-colunas { display:grid; grid-template-columns:1.6fr repeat(3,1fr); gap:45px; padding:0 0 42px; }
+.rodape-colunas > div { display:flex; flex-direction:column; align-items:flex-start; gap:11px; }
+.rodape-colunas h3 { margin:0 0 5px; color:#f0efff; font-size:13px; }
+.rodape-colunas a:not(.marca-livraria) { color:#9291a8; text-decoration:none; font-size:11px; transition:color .2s; }
+.rodape-colunas a:not(.marca-livraria):hover { color:#c6c6ff; }
+.rodape-marca p { max-width:245px; margin:2px 0; color:#9291a8; font-size:11px; line-height:1.8; }
+.redes-sociais { display:flex; margin-left:-8px; }
+.redes-sociais .social-icon { width:35px!important; height:35px!important; }
+.rodape-final { min-height:60px; display:flex; align-items:center; justify-content:space-between; gap:15px; border-top:1px solid rgba(255,255,255,.08); color:#858499; font-size:10px; }
+.rodape-final span:last-child { display:flex; align-items:center; gap:6px; }.rodape-final svg { color:#aaaaff; }
+@media (max-width: 900px) { .secao-resenhas-home { margin-left:25px; margin-right:25px; padding:40px; }.rodape-colunas { grid-template-columns:repeat(2,1fr); gap:35px; }.vitrine-placeholder { grid-template-columns:125px minmax(0,1fr); }.placeholder-detalhe { display:none; } }
+@media (max-width: 680px) { .hero-indicadores { gap:12px; font-size:10px; }.hero-ilustracao { display:none; }.cabecalho-vitrine { align-items:flex-start; }.cabecalho-vitrine h2 { font-size:25px; }.vitrine-placeholder { min-height:0; grid-template-columns:90px minmax(0,1fr); gap:18px; padding:20px 16px; }.capa-placeholder { width:82px; height:120px; padding:13px 6px 8px; }.capa-placeholder svg { width:29px; }.capa-placeholder span { font-size:6px; }.capa-placeholder i { font-size:8px; }.texto-placeholder h3 { font-size:15px; }.texto-placeholder p { font-size:10px; }.status-vitrine { font-size:7px; }.secoes-vitrine { gap:48px; margin-top:55px; }.secao-resenhas-home { margin:0 18px 55px; padding:30px 22px; }.resenhas-decoracao { display:none; }.resenhas-conteudo h2 { font-size:27px; }.newsletter-livraria { align-items:flex-start; flex-direction:column; padding:25px 20px; }.rodape-livraria { padding:0 20px; }.rodape-colunas { grid-template-columns:1fr 1fr; gap:30px 20px; }.rodape-marca { grid-column:1/-1; }.rodape-final { align-items:flex-start; flex-direction:column; justify-content:center; padding:15px 0; } }
