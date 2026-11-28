@@ -1,16 +1,54 @@
-# React + Vite
+# Livraria FESO — Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Frontend React + Vite integrado ao backend Livraria FESO (Express/PostgreSQL), mantendo o tema escuro/violeta da interface original.
 
-Currently, two official plugins are available:
+## Executar
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. Certifique-se de que o backend está em execução em `http://localhost:3000`.
+2. Instale as dependências (o comando também sincroniza `package-lock.json` com Sonner):
 
-## React Compiler
+   ```bash
+   npm install
+   ```
+3. Inicie o Vite:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+   ```bash
+   npm run dev
+   ```
+4. Abra o endereço indicado pelo Vite, normalmente `http://localhost:5173`.
 
-## Expanding the ESLint configuration
+A URL da API pode ser alterada pelo arquivo `.env`:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```env
+VITE_API_URL=http://localhost:3000
+```
+
+## Toasts
+
+As notificações são feitas com **Sonner**, com o `Toaster` no canto inferior direito. Erros da API, sucesso de ações e avisos de autenticação aparecem como toast; não são usados `alert()`.
+
+## Login
+
+Na página Entrar, selecione o tipo de conta:
+
+- Leitor/Escritor — `tipo: usuario` (escritores são reconhecidos automaticamente pelo backend)
+- Editora — `tipo: editora`, autenticação pelo e-mail
+- Administrador — `tipo: administrador`
+
+## Fluxos implementados
+
+- Cadastro de leitor e escritor, login por sessão/cookie e logout.
+- Catálogo público com busca, filtros por gênero e ordenação.
+- Detalhe do livro, avaliações e envio de avaliação (leitor/escritor).
+- Favoritos e carrinho (leitor/escritor), ajuste de quantidades e checkout.
+- Lista e detalhe de pedidos.
+- Perfil e atualização de dados do leitor/escritor.
+- Solicitação de publicação por escritores.
+- Painel da editora para aprovação/recusa de solicitações, encaminhamento ao administrador e catálogo da editora.
+- Painel administrador com métricas e cadastro de livro a partir de solicitação aprovada.
+- Listagem pública de escritores, editoras e gêneros.
+
+
+## Observação de instalação
+
+A instalação de Sonner não pôde ser concluída no ambiente de edição devido ao timeout de rede. O pacote foi incluído em `package.json`; ao executar `npm install` localmente, o npm instalará Sonner e atualizará o lockfile. Se a instalação não conseguir acessar o registry, rode novamente quando a rede estiver disponível.
