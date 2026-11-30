@@ -31,8 +31,25 @@ main {
   max-width: 1280px;
   margin: 32px auto;
   padding: 32px;
-  text-align: center;
 }
+
+.feso-main {
+  text-align: left;
+}
+
+.feso-user-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #e4e3f4;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.card-genero.genero-0 { background: linear-gradient(145deg, #292653, #17172b); }
+.card-genero.genero-1 { background: linear-gradient(145deg, #512b4b, #21182d); }
+.card-genero.genero-2 { background: linear-gradient(145deg, #25404c, #171b2d); }
+.card-genero.genero-3 { background: linear-gradient(145deg, #3c345b, #1c1b31); }
 
 .card-livro img {
   object-fit: contain;
@@ -42,14 +59,6 @@ main {
 .sessao-livros p {
   margin-left: 0;
   margin-right: 0;
-}
-
-main {
-  width: 100% !important;
-  max-width: 1280px !important;
-  margin: 32px auto !important;
-  padding: 32px !important;
-  text-align: center !important;
 }
 
 .sessao-lista-livros {
@@ -192,6 +201,15 @@ main {
 .preview-resenha {
   justify-content: center;
 }
+
+.rodape-livraria {
+  display: block;
+  padding: 25px max(32px, calc((100% - 1176px) / 2)) 0;
+  border-top: 1px solid rgba(255, 255, 255, .08);
+  color: #858499;
+  font-size: 11px;
+}
+
 /* Estrutura da página inicial e páginas internas da Livraria FESO */
 .pagina-livraria { min-height: 100vh; overflow: hidden; background: #090914; color: #f8f7ff; }
 .cabecalho-livraria { position: relative; isolation: isolate; background: radial-gradient(ellipse at 75% 40%, rgba(99,102,241,.18), transparent 38%), #0b0b19; }
@@ -334,3 +352,29 @@ main {
 @media(max-width:1000px){.feso-books-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.feso-nav{gap:13px}.feso-cart-list{grid-template-columns:1fr}.feso-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.feso-header{flex-wrap:wrap;padding:13px 18px;gap:12px}.feso-nav{order:3;width:100%;justify-content:center;border-top:1px solid rgba(255,255,255,.06);padding-top:12px}.feso-main{padding:48px 18px 65px}.feso-books-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.feso-book-cover{height:210px}.feso-book-info{padding:12px}.feso-book-name{font-size:13px}.feso-book-detail{grid-template-columns:1fr;padding:18px;gap:20px}.feso-detail-cover{min-height:310px;max-width:320px;width:100%;margin:auto}.feso-panel-grid,.feso-checkout-layout,.feso-request-grid,.feso-admin-requests{grid-template-columns:1fr}.feso-public-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.feso-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.feso-footer{flex-wrap:wrap;padding:20px 18px}.feso-cart-row{gap:8px;padding:11px}.feso-cart-thumb{width:56px;flex-basis:56px;height:75px}}
 @media(max-width:440px){.feso-books-grid{grid-template-columns:1fr 1fr}.feso-book-cover{height:175px}.feso-public-grid{grid-template-columns:1fr}.feso-header-actions{margin-left:auto}.feso-nav{font-size:11px}.feso-nav a{font-size:11px}.feso-form-row{grid-template-columns:1fr}}
+
+/* Ajustes de integração e responsividade, mantendo a paleta original. */
+.feso-cover-wrap { position:relative; }
+.feso-book-card { display:flex; flex-direction:column; min-width:0; }
+.feso-book-info { display:flex; flex-direction:column; flex:1; min-width:0; }
+.feso-book-info p { overflow-wrap:anywhere; }
+.feso-book-name { overflow-wrap:anywhere; }
+.feso-book-bottom { margin-top:auto; }
+.feso-book-cover img { object-fit:contain; background:#171728; }
+.feso-detail-cover img { z-index:1; }
+.feso-button:disabled,.feso-card-cart:disabled,.feso-quantity button:disabled { opacity:.5; cursor:not-allowed; }
+.feso-error { border-color:#784759; color:#f5d9df; }
+.feso-error p { overflow-wrap:anywhere; }
+.feso-review-title { color:#c7c8ff; font-weight:700; text-decoration:underline; }
+.feso-review p { overflow-wrap:anywhere; white-space:pre-wrap; }
+.feso-stock-form { display:flex; align-items:center; gap:8px; }
+.feso-stock-form input { width:80px; min-width:60px; }
+.feso-nav a:focus-visible,.feso-button:focus-visible,.feso-fav:focus-visible,.feso-book-cover:focus-visible { outline:2px solid #c7c8ff; outline-offset:3px; }
+@media(max-width:760px) {
+ .feso-nav { flex-wrap:wrap; gap:10px 14px; }
+ .feso-header-actions { flex-wrap:wrap; margin-left:auto; }
+ .acoes-navbar > a.feso-quick-link { display:flex; }
+ .feso-card-cart { min-height:42px; padding:6px; line-height:1.25; }
+ .feso-filter select { max-width:100%; }
+}
+@media(max-width:360px) { .feso-books-grid { grid-template-columns:1fr; } .feso-book-cover { height:230px; } }

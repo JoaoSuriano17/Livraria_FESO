@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Routes, Route, Navigate, useNavigate } from 'react-router-dom';
 import { Toaster, toast } from 'sonner';
-import { HomePage, CatalogPage, BookPage, LoginPage, RegisterPage, ProfilePage, FavoritesPage, CartPage, CheckoutPage, OrdersPage, OrderDetailPage, AuthorRequestPage, PublisherDashboard, AdminDashboard, PublicListPage } from './Pages';
+import { HomePage, CatalogPage, BookPage, LoginPage, RegisterPage, ProfilePage, FavoritesPage, CartPage, CheckoutPage, OrdersPage, OrderDetailPage, AuthorRequestPage, PublisherDashboard, AdminDashboard, PublicListPage, ReviewsPage } from './Pages';
 import './App.css';
 import { api } from './api';
 
@@ -29,7 +29,7 @@ function App() {
     navigate(destination);
   }
   async function logout() {
-    try { await api('/auth/logout', { method: 'POST' }); } catch { /* session may already have expired */ }
+    try { await api('/auth/logout', { method: 'POST' }); } catch (error) { toast.error(error.message); return; }
     setPrincipal(null);
     toast.success('Você saiu da sua conta.');
     navigate('/');
@@ -60,7 +60,7 @@ function App() {
         <Route path="/autores" element={<PublicListPage tipo="autores" principal={principal} onLogout={logout} />} />
         <Route path="/editoras" element={<PublicListPage tipo="editoras" principal={principal} onLogout={logout} />} />
         <Route path="/generos" element={<PublicListPage tipo="generos" principal={principal} onLogout={logout} />} />
-        <Route path="/resenhas" element={<CatalogPage principal={principal} onLogout={logout} heading="Livros avaliados pela comunidade" sort="avaliacao" />} />
+        <Route path="/resenhas" element={<ReviewsPage principal={principal} onLogout={logout} />} />
         <Route path="/cadastroEditora" element={<Navigate to="/login?tipo=editora" replace />} />
         <Route path="/loginEditora" element={<Navigate to="/login?tipo=editora" replace />} />
         <Route path="*" element={<Navigate to="/" replace />} />

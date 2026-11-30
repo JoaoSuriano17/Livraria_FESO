@@ -52,3 +52,7 @@ Na página Entrar, selecione o tipo de conta:
 ## Observação de instalação
 
 A instalação de Sonner não pôde ser concluída no ambiente de edição devido ao timeout de rede. O pacote foi incluído em `package.json`; ao executar `npm install` localmente, o npm instalará Sonner e atualizará o lockfile. Se a instalação não conseguir acessar o registry, rode novamente quando a rede estiver disponível.
+
+## Configuração corrigida
+
+O padrão agora é `VITE_API_URL=/api`, com proxy do Vite para `API_PROXY_TARGET=http://localhost:3000`. Use essa configuração também ao executar o preview local. Consulte `../CORRECOES.md` para diagnóstico e checklist. Testes unitários do cliente HTTP: `node --test tests/api.test.mjs`.

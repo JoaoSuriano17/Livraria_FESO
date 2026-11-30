@@ -66,3 +66,7 @@ Contas de usuário: `isabela_freire`, `joao_pedro`, `larissa_costa`, `marcos_vie
 Editoras: Aurora Editorial (`contato@aurora.demo`), Horizonte Livros (`contato@horizonte.demo`), Papiro & Letras (`contato@papiro.demo`), Estação Literária (`contato@estacao.demo`), Norte Cultural (`contato@norte.demo`).
 
 Todos os hashes de senha são gerados pelo PostgreSQL usando `pgcrypto` e `crypt(..., gen_salt('bf', 12))`, formato bcrypt. Os registros são inseridos com verificações para evitar duplicações na execução repetida.
+
+## Resenhas públicas
+
+`GET /avaliacoes?pagina=1&limite=12` lista avaliações recentes de livros ativos, com título, nota, comentário, data e nome público do leitor. `GET /avaliacoes/livro/:idLivro` permanece disponível para detalhes do livro.
